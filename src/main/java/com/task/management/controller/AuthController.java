@@ -23,17 +23,13 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
-
         String token = authService.register(request);
-
         return ResponseEntity.ok(Map.of("token", token));
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
-
         String token = authService.login(request);
-
         return ResponseEntity.ok(Map.of("token", token));
     }
 }

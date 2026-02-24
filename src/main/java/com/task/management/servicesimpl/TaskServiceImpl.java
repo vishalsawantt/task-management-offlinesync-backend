@@ -30,14 +30,14 @@ public class TaskServiceImpl implements TaskService {
     private final TaskRepository taskRepo;
     private final UsersRepository userRepo;
 
-    /// Get logged in username helper
+    // Get logged in username helper
     private String getLoggedUsername() {
         return SecurityContextHolder.getContext()
                 .getAuthentication()
                 .getName();
     }
 
-    /// GET TASKS USER WISE
+    //GET TASKS USER WISE
     @Override
     public Page<Task> getAllTasks(int pageNo, int pageSize) {
 
@@ -48,7 +48,7 @@ public class TaskServiceImpl implements TaskService {
         return taskRepo.findByUserUsername(username, pageable);
     }
 
-    /// SYNC USER WISE
+    //SYNC USER WISE
     @Override
     public List<Task> getTasksAfterSync(LocalDateTime lastSync) {
 
@@ -57,7 +57,7 @@ public class TaskServiceImpl implements TaskService {
         return taskRepo.findByUserUsernameAndUpdatedAtAfter(username, lastSync);
     }
 
-    /// UPDATE TASK WITH SECURITY CHECK
+    //UPDATE TASK
     @Override
     public Task updateTask(Long id, TaskUpdateRequest request) {
 
@@ -66,12 +66,10 @@ public class TaskServiceImpl implements TaskService {
         Task task = taskRepo.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
 
-        /// 🔐 Ownership check
         if (!task.getUser().getUsername().equals(username)) {
             throw new RuntimeException("Unauthorized access");
         }
 
-        /// 🟢 Partial updates (only if provided)
 
         if (request.getTitle() != null && !request.getTitle().isBlank()) {
             task.setTitle(request.getTitle());
@@ -94,7 +92,7 @@ public class TaskServiceImpl implements TaskService {
         return taskRepo.save(task);
     }
 
-    /// BULK SYNC WITH USER CHECK
+    //BULK SYNC 
     @Override
     public List<Task> bulkSync(List<Task> tasks) {
 
@@ -107,7 +105,7 @@ public class TaskServiceImpl implements TaskService {
             Task existing = taskRepo.findById(incoming.getId())
                     .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
 
-            /// Security check
+            //Security check
             if (!existing.getUser().getUsername().equals(username)) {
                 throw new RuntimeException("Unauthorized access");
             }
@@ -126,7 +124,7 @@ public class TaskServiceImpl implements TaskService {
         return updatedTasks;
     }
 
-    /// CREATE TASK WITH USER
+    //CREATE TASK WITH USER
     @Override
     public Task createTask(CreateTaskRequest request) {
 

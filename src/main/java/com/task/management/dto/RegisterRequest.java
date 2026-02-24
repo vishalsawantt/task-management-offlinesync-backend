@@ -8,7 +8,6 @@ import lombok.Setter;
 @Setter
 @Data
 public class RegisterRequest {
-
     private String username;
     private String password;
 }

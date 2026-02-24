@@ -48,7 +48,6 @@ public class TaskController {
     @PutMapping("/{id}")
     public Task updateTask(@PathVariable Long id,
                            @RequestBody TaskUpdateRequest request) {
-
         return taskService.updateTask(id, request);
     }
 

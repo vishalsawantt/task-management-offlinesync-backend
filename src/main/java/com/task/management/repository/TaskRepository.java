@@ -10,9 +10,6 @@ import com.task.management.entity.Task;
 
 public interface TaskRepository extends JpaRepository<Task, Long> {
 	Page<Task> findByUserUsername(String username, Pageable pageable);
-
 	List<Task> findByUserUsernameAndUpdatedAtAfter(String username, LocalDateTime time);
-	
-
 }
 
